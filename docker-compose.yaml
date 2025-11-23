@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  db:
+    image: mariadb:12.2.1-ubi10-rc
+    container_name: ecommerce-mariadb
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: ecommerce_piano
+      MARIADB_USER: root
+      MARIADB_PASSWORD: root
+    volumes:
+      - ./data:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: ecommerce-piano
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 3306
+      DATABASE_USER: root
+      DATABASE_PASSWORD: root
+      DATABASE_NAME: ecommerce_piano
